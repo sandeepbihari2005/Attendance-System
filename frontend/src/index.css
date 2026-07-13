@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', 'Outfit', sans-serif;
+    
+    /* Light Mode Variables */
+    --background-start: #f8fafc;
+    --background-end: #e2e8f0;
+    --card-bg: rgba(255, 255, 255, 0.7);
+    --card-border: rgba(226, 232, 240, 0.8);
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #94a3b8;
+    --border-divider: #e2e8f0;
+    
+    --primary: 79, 70, 229;     /* Indigo: rgb(79, 70, 229) */
+    --accent: 16, 185, 129;     /* Emerald: rgb(16, 185, 129) */
+    --success: 34, 197, 94;     /* Green */
+    --warning: 249, 115, 22;    /* Orange */
+    --danger: 239, 68, 68;      /* Red */
+    
+    --sidebar-bg: rgba(255, 255, 255, 0.8);
+    --navbar-bg: rgba(248, 250, 252, 0.8);
+  }
+
+  .dark {
+    /* Dark Mode Variables (Sleek Linear/Stripe style) */
+    --background-start: #090a0f;
+    --background-end: #12131a;
+    --card-bg: rgba(18, 20, 29, 0.6);
+    --card-border: rgba(255, 255, 255, 0.06);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --border-divider: rgba(255, 255, 255, 0.05);
+    
+    --primary: 99, 102, 241;    /* Lighter Indigo */
+    --accent: 52, 211, 153;     /* Lighter Emerald */
+    --success: 74, 222, 128;
+    --warning: 251, 146, 60;
+    --danger: 248, 113, 113;
+    
+    --sidebar-bg: rgba(13, 14, 21, 0.8);
+    --navbar-bg: rgba(9, 10, 15, 0.8);
+  }
+
+  body {
+    @apply font-sans antialiased transition-colors duration-300;
+    background: linear-gradient(135deg, var(--background-start), var(--background-end));
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom premium classes */
+@layer components {
+  .glass-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(16px) saturate(120%);
+    -webkit-backdrop-filter: blur(16px) saturate(120%);
+    border: 1px solid var(--card-border);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.08);
+    @apply rounded-2xl transition-all duration-300;
+  }
+
+  .glass-card:hover {
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.12);
+    border-color: rgba(var(--primary), 0.2);
+  }
+
+  .glass-input {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--card-border);
+    color: #f8fafc !important; /* Force high-contrast white text */
+    @apply rounded-xl px-4 py-2.5 outline-none transition-all duration-200 focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, rgb(var(--primary)), rgb(var(--primary) - 20));
+    color: #ffffff;
+    box-shadow: 0 4px 14px 0 rgba(var(--primary), 0.3);
+    @apply font-semibold px-5 py-2.5 rounded-xl transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] hover:shadow-lg focus:outline-none;
+  }
+
+  .btn-secondary {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    color: var(--text-primary);
+    @apply font-semibold px-5 py-2.5 rounded-xl transition-all duration-300 hover:bg-opacity-80 active:scale-[0.98] focus:outline-none;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+  border-radius: 9999px;
+  opacity: 0.3;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* Grid overlay background effect for premium SaaS look */
+.bg-grid-pattern {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+}
+
+.dark .bg-grid-pattern {
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+}
+
+/* Shimmer animation for skeletons */
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.shimmer-bg {
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.shimmer-bg::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.06) 20%,
+    rgba(255, 255, 255, 0.12) 60%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmer 2s infinite;
+  content: '';
+}
