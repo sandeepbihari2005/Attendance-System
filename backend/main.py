@@ -625,3 +625,29 @@ def restore_data(data: dict, current_user: models.User = Depends(auth.get_curren
     except Exception as e:
         db.rollback()
         raise HTTPException(status_code=400, detail=f"Failed to restore: {str(e)}")
+
+# --- SERVE FRONTEND STATIC FILES ---
+import os
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+
+# Serve built frontend files from the 'frontend/dist' folder if it exists
+frontend_dist = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "frontend", "dist")
+
+if os.path.exists(frontend_dist):
+    # Mount the assets directory (contains css, js, icons, etc.)
+    app.mount("/assets", StaticFiles(directory=os.path.join(frontend_dist, "assets")), name="assets")
+    
+    @app.get("/{catchall:path}")
+    def read_index(catchall: str):
+        # Prevent intercepting API routes
+        if catchall.startswith("api"):
+            raise HTTPException(status_code=404, detail="API route not found")
+        
+        # If the requested path is a file in the root dist directory (e.g. favicon.svg, icons.svg)
+        file_path = os.path.join(frontend_dist, catchall)
+        if os.path.isfile(file_path):
+            return FileResponse(file_path)
+            
+        # Fallback to index.html for client-side routing (React Router)
+        return FileResponse(os.path.join(frontend_dist, "index.html"))
