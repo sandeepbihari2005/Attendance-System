@@ -16,7 +16,7 @@ export const LoginPage: React.FC = () => {
     setLoading(true);
     try {
       const data = await api.login({ email, password });
-      localStorage.setItem('attendai_token', data.access_token);
+      localStorage.setItem('giet_attendance_token', data.access_token);
       navigate('/dashboard');
     } catch (err: any) {
       setError(err.message || 'Incorrect email or password');
@@ -29,7 +29,7 @@ export const LoginPage: React.FC = () => {
     setLoading(true);
     try {
       // Mock Google Login: Check if user exists or sign them up automatically
-      const mockEmail = 'demo.student@attendai.edu';
+      const mockEmail = 'demo.student@giet.edu';
       const mockPassword = 'demopassword123';
       try {
         await api.signup({
@@ -47,7 +47,7 @@ export const LoginPage: React.FC = () => {
         // User already registered, proceed to login
       }
       const data = await api.login({ email: mockEmail, password: mockPassword });
-      localStorage.setItem('attendai_token', data.access_token);
+      localStorage.setItem('giet_attendance_token', data.access_token);
       navigate('/dashboard');
     } catch (err) {
       setError('Google Login simulation failed');

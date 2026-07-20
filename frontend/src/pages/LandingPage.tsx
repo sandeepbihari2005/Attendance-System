@@ -12,7 +12,7 @@ export const LandingPage: React.FC = () => {
     },
     {
       q: "Can I import my timetable from Excel?",
-      a: "Yes! AttendAI supports uploading Excel (.xlsx) and CSV files. We parse the columns (day of week, subject, period, room, start/end times) to automatically configure your scheduler."
+      a: "Yes! GIET Attendance System supports uploading Excel (.xlsx) and CSV files. We parse the columns (day of week, subject, period, room, start/end times) to automatically configure your scheduler."
     },
     {
       q: "Are national holidays taken into account?",
@@ -20,7 +20,7 @@ export const LandingPage: React.FC = () => {
     },
     {
       q: "Does my data stay safe?",
-      a: "Yes, AttendAI relies on local SQLite/PostgreSQL databases with JWT security. You can also back up your complete profile (attendance record, timetable, subjects) as a single JSON file and restore it at any time in the settings page."
+      a: "Yes, GIET Attendance System relies on local SQLite/PostgreSQL databases with JWT security. You can also back up your complete profile (attendance record, timetable, subjects) as a single JSON file and restore it at any time in the settings page."
     }
   ];
 
@@ -39,7 +39,7 @@ export const LandingPage: React.FC = () => {
               <Sparkles className="w-4.5 h-4.5" />
             </div>
             <span className="font-extrabold text-lg tracking-tight bg-gradient-to-r from-slate-100 to-slate-400 bg-clip-text text-transparent">
-              Attend<span className="text-indigo-400">AI</span>
+              GIET <span className="text-indigo-400">Attendance</span>
             </span>
           </div>
           <div className="flex items-center gap-4">
@@ -56,7 +56,7 @@ export const LandingPage: React.FC = () => {
       {/* HERO SECTION */}
       <section className="max-w-6xl mx-auto px-6 pt-20 pb-16 flex flex-col items-center text-center relative z-10">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 text-xs font-semibold mb-6 animate-pulse">
-          <Sparkles className="w-3.5 h-3.5" /> Introducing AttendAI Smart Calculator
+          <Sparkles className="w-3.5 h-3.5" /> Introducing GIET Attendance System Smart Calculator
         </div>
         
         <h1 className="text-4xl sm:text-6xl font-black font-sans leading-tight tracking-tight max-w-4xl text-slate-100 mb-6">
@@ -156,7 +156,7 @@ export const LandingPage: React.FC = () => {
         <h2 className="text-3xl font-bold font-sans text-center mb-16">Loved by Students</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div className="bg-slate-900/50 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between">
-            <p className="text-sm text-slate-300 italic">"AttendAI completely saved my semester. The what-if simulations are incredibly accurate, and I always knew exactly where I stood in Math and Chemistry labs."</p>
+            <p className="text-sm text-slate-300 italic">"GIET Attendance System completely saved my semester. The what-if simulations are incredibly accurate, and I always knew exactly where I stood in Math and Chemistry labs."</p>
             <div className="flex items-center gap-3 mt-6">
               <div className="w-9 h-9 rounded-full bg-slate-850 flex items-center justify-center font-bold text-slate-200">A</div>
               <div>
@@ -211,9 +211,9 @@ export const LandingPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <div className="flex items-center gap-2">
             <div className="w-6 h-6 rounded bg-indigo-500 flex items-center justify-center text-white text-[10px] font-bold">
-              A
+              G
             </div>
-            <span>© 2026 AttendAI Inc. All rights reserved.</span>
+            <span>© 2026 GIET Attendance System. All rights reserved.</span>
           </div>
           <div className="flex gap-4">
             <span className="hover:text-slate-300 cursor-pointer">Privacy Policy</span>

@@ -128,7 +128,7 @@ export const Dashboard: React.FC = () => {
       <div className="glass-card p-6 flex flex-col md:flex-row items-center justify-between gap-6 border-l-4 border-indigo-500 bg-gradient-to-r from-indigo-500/5 to-transparent">
         <div className="space-y-1.5 text-center md:text-left">
           <h3 className="text-lg font-bold flex items-center justify-center md:justify-start gap-2">
-            Welcome back to AttendAI! <Sparkles className="w-4 h-4 text-yellow-400 animate-spin-slow" />
+            Welcome back to GIET Attendance System! <Sparkles className="w-4 h-4 text-yellow-400 animate-spin-slow" />
           </h3>
           <p className="text-xs text-slate-400">
             {summary.overall_percentage >= summary.target_attendance

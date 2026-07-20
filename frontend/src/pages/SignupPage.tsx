@@ -40,7 +40,7 @@ export const SignupPage: React.FC = () => {
       await api.signup(signupData);
       // 2. Automatically log in user
       const loginRes = await api.login({ email: formData.email, password: formData.password });
-      localStorage.setItem('attendai_token', loginRes.access_token);
+      localStorage.setItem('giet_attendance_token', loginRes.access_token);
       navigate('/dashboard');
     } catch (err: any) {
       setError(err.message || 'Registration failed. Try a different email.');

@@ -195,7 +195,7 @@ export const PredictorPage: React.FC = () => {
             </div>
             <div>
               <span className="font-bold text-base tracking-tight bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">
-                AttendAI
+                GIET Attendance System
               </span>
               <span className="text-[10px] text-indigo-400 font-semibold ml-1.5 px-1.5 py-0.5 rounded-full bg-indigo-500/10">
                 Simple Predictor
@@ -590,7 +590,7 @@ export const PredictorPage: React.FC = () => {
       {/* FOOTER */}
       <footer className="mt-16 border-t border-slate-900 pt-8 text-center text-xs text-slate-500">
         <div className="max-w-6xl mx-auto px-6 flex items-center justify-center">
-          <span>AttendAI Predictor Utility © 2026. Designed & Developed by <span className="text-indigo-400 font-bold hover:text-indigo-300 transition-colors cursor-default">Sandeep Kumar Bihari</span>.</span>
+          <span>GIET Attendance System Predictor Utility © 2026. Designed & Developed by <span className="text-indigo-400 font-bold hover:text-indigo-300 transition-colors cursor-default">Sandeep Kumar Bihari</span>.</span>
         </div>
       </footer>
     </div>

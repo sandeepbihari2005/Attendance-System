@@ -1,7 +1,7 @@
 const API_BASE_URL = 'http://localhost:8000/api';
 
 const getHeaders = () => {
-  const token = localStorage.getItem('attendai_token');
+  const token = localStorage.getItem('giet_attendance_token');
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
   };
@@ -144,7 +144,7 @@ export const api = {
   async importTimetable(file: File) {
     const formData = new FormData();
     formData.append('file', file);
-    const token = localStorage.getItem('attendai_token');
+    const token = localStorage.getItem('giet_attendance_token');
     const headers: Record<string, string> = {};
     if (token) {
       headers['Authorization'] = `Bearer ${token}`;
@@ -192,7 +192,7 @@ export const api = {
   async importHolidays(file: File) {
     const formData = new FormData();
     formData.append('file', file);
-    const token = localStorage.getItem('attendai_token');
+    const token = localStorage.getItem('giet_attendance_token');
     const headers: Record<string, string> = {};
     if (token) {
       headers['Authorization'] = `Bearer ${token}`;

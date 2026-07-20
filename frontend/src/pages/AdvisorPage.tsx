@@ -35,7 +35,7 @@ export const AdvisorPage: React.FC = () => {
       {
         id: '1',
         sender: 'ai',
-        text: `### 🤖 AttendAI Assistant\n\nHello! I am your AI Attendance Advisor. I can analyze your timetable, check your logs, and run simulations to answer your questions.\n\nAsk me anything or click one of the suggested prompts below to get started!`
+        text: `### 🤖 GIET Attendance Assistant\n\nHello! I am your AI Attendance Advisor. I can analyze your timetable, check your logs, and run simulations to answer your questions.\n\nAsk me anything or click one of the suggested prompts below to get started!`
       }
     ]);
   }, []);

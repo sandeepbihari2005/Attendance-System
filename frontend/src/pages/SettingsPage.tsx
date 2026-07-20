@@ -83,7 +83,7 @@ export const SettingsPage: React.FC = () => {
       const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(backupData, null, 2));
       const downloadAnchor = document.createElement('a');
       downloadAnchor.setAttribute("href", dataStr);
-      downloadAnchor.setAttribute("download", "attendai_backup.json");
+      downloadAnchor.setAttribute("download", "giet_attendance_backup.json");
       document.body.appendChild(downloadAnchor);
       downloadAnchor.click();
       downloadAnchor.remove();
@@ -114,7 +114,7 @@ export const SettingsPage: React.FC = () => {
             window.location.reload();
           }, 1500);
         } catch (parseErr) {
-          setMsg({ text: 'Invalid JSON file. Ensure this is a valid AttendAI backup.', type: 'danger' });
+          setMsg({ text: 'Invalid JSON file. Ensure this is a valid GIET Attendance System backup.', type: 'danger' });
           setActionLoading(false);
         }
       };
@@ -127,13 +127,13 @@ export const SettingsPage: React.FC = () => {
 
   // Delete Account
   const handleDeleteAccount = async () => {
-    if (!window.confirm('⚠️ WARNING: This will permanently delete your AttendAI account and all your subjects, timetables, logs, and holiday lists. This action is irreversible! Proceed?')) {
+    if (!window.confirm('⚠️ WARNING: This will permanently delete your GIET Attendance System account and all your subjects, timetables, logs, and holiday lists. This action is irreversible! Proceed?')) {
       return;
     }
     setActionLoading(true);
     try {
       await api.deleteAccount();
-      localStorage.removeItem('attendai_token');
+      localStorage.removeItem('giet_attendance_token');
       navigate('/signup');
     } catch (err) {
       setMsg({ text: 'Failed to delete account.', type: 'danger' });
@@ -283,7 +283,7 @@ export const SettingsPage: React.FC = () => {
               <Upload className="w-4 h-4 text-indigo-400" /> Restore Database
             </h4>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Select and import a valid AttendAI backup file to restore records. ⚠️ Note: Wipes current local databases!
+              Select and import a valid GIET Attendance System backup file to restore records. ⚠️ Note: Wipes current local databases!
             </p>
             
             <div className="relative">
@@ -320,7 +320,7 @@ export const SettingsPage: React.FC = () => {
             <Trash2 className="w-4 h-4 shrink-0" /> Danger Zone
           </h4>
           <p className="text-xs text-slate-400 leading-relaxed">
-            Permanently delete your AttendAI account, settings presets, timetable slot entries, and logged history.
+            Permanently delete your GIET Attendance System account, settings presets, timetable slot entries, and logged history.
           </p>
         </div>
         <button

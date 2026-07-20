@@ -133,7 +133,7 @@ export const TimetablePage: React.FC = () => {
     const worksheet = XLSX.utils.json_to_sheet(exportData);
     const workbook = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(workbook, worksheet, 'Timetable');
-    XLSX.writeFile(workbook, 'AttendAI_Timetable.xlsx');
+    XLSX.writeFile(workbook, 'GIET_Timetable.xlsx');
   };
 
   const weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];

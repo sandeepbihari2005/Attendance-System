@@ -33,7 +33,7 @@ export const Layout: React.FC = () => {
 
   useEffect(() => {
     // Check if token exists
-    const token = localStorage.getItem('attendai_token');
+    const token = localStorage.getItem('giet_attendance_token');
     if (!token) {
       navigate('/login');
       return;
@@ -99,7 +99,7 @@ export const Layout: React.FC = () => {
         setNotifications(alerts);
       } catch (err) {
         console.error('Bootstrap error', err);
-        localStorage.removeItem('attendai_token');
+        localStorage.removeItem('giet_attendance_token');
         navigate('/login');
       } finally {
         setLoading(false);
@@ -126,7 +126,7 @@ export const Layout: React.FC = () => {
   };
 
   const handleLogout = () => {
-    localStorage.removeItem('attendai_token');
+    localStorage.removeItem('giet_attendance_token');
     navigate('/login');
   };
 
@@ -149,7 +149,7 @@ export const Layout: React.FC = () => {
         <div className="flex flex-col items-center gap-4">
           <div className="w-12 h-12 rounded-full border-t-2 border-r-2 border-indigo-500 animate-spin" />
           <span className="text-slate-400 font-medium text-sm tracking-widest animate-pulse">
-            LOADING ATTENDAI...
+            LOADING GIET ATTENDANCE SYSTEM...
           </span>
         </div>
       </div>
@@ -168,7 +168,7 @@ export const Layout: React.FC = () => {
             <Sparkles className="w-5 h-5 animate-pulse" />
           </div>
           <span className="font-sans font-extrabold text-lg tracking-tight bg-gradient-to-r from-slate-900 to-slate-700 dark:from-slate-100 dark:to-slate-300 bg-clip-text text-transparent">
-            Attend<span className="text-indigo-500">AI</span>
+            GIET <span className="text-indigo-500">Attendance</span>
           </span>
         </div>
 
@@ -227,7 +227,7 @@ export const Layout: React.FC = () => {
             <Sparkles className="w-4 h-4" />
           </div>
           <span className="font-sans font-extrabold text-sm tracking-tight text-slate-900 dark:text-slate-100">
-            AttendAI
+            GIET Attendance
           </span>
         </div>
         <div className="flex items-center gap-2">
@@ -246,7 +246,7 @@ export const Layout: React.FC = () => {
           <nav className="fixed top-0 bottom-0 left-0 w-64 bg-slate-900 p-6 flex flex-col justify-between border-r border-slate-800">
             <div className="space-y-6">
               <div className="flex items-center justify-between">
-                <span className="text-white font-extrabold text-lg">AttendAI</span>
+                <span className="text-white font-extrabold text-lg">GIET Attendance</span>
                 <button
                   onClick={() => setMobileMenuOpen(false)}
                   className="p-1.5 text-slate-400 hover:bg-slate-800 rounded-lg"
