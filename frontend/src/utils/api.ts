@@ -1,6 +1,4 @@
-const API_BASE_URL = import.meta.env.DEV 
-  ? 'http://localhost:8000/api' 
-  : '/api';
+const API_BASE_URL = 'http://localhost:8000/api';
 
 const getHeaders = () => {
   const token = localStorage.getItem('attendai_token');
