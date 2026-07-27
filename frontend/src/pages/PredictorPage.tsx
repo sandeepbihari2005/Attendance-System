@@ -20,8 +20,20 @@ export const PredictorPage: React.FC = () => {
   const [friClassesStr, setFriClassesStr] = useState<string>("");
   const [satClassesStr, setSatClassesStr] = useState<string>("");
 
-  // Future Date Predictor State (default to next Monday)
-  const [selectedDate, setSelectedDate] = useState<string>("2026-07-20");
+  // Helper to format today's date in YYYY-MM-DD
+  const getTodayString = () => {
+    const d = new Date();
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  };
+
+  // Calculation Start Date State (defaults to today's date)
+  const [startDate, setStartDate] = useState<string>(getTodayString());
+
+  // Future Date Predictor State
+  const [selectedDate, setSelectedDate] = useState<string>(getTodayString());
 
   // TNP Morning classes states
   const [includeTnp, setIncludeTnp] = useState<boolean>(false);
@@ -77,29 +89,36 @@ export const PredictorPage: React.FC = () => {
   const tnpWeightage = parseInt(tnpWeightageStr) || 0;
   const activeTnpDaysCount = tnpDays.filter(Boolean).length;
   const tnpClassesPerWeek = activeTnpDaysCount * tnpWeightage;
+  const effectiveWeeklyClasses = includeTnp ? weeklyClasses + tnpClassesPerWeek : weeklyClasses;
 
-  // Dynamic Date calculation based on weekly schedule, TNP, and holidays
+  // Dynamic Date calculation based on weekly schedule, TNP, and holidays starting from startDate
   const getTargetDate = () => {
     if (total === 0) return "Please enter your Classes Held and Attended.";
     if (recoveryNeeded === 0) return "Target already achieved!";
-    if (weeklyClasses === 0) return "Please configure your Daily Class Distribution schedule.";
+    if (effectiveWeeklyClasses === 0) return "Please configure your Daily Class Distribution schedule or TNP classes.";
     
     // TNP Morning Slots dynamically built from settings
     const tnpClasses = tnpDays.map(active => active ? tnpWeightage : 0);
     
+    const [sYear, sMonth, sDay] = startDate.split('-').map(Number);
+    let currentDate = new Date(sYear, sMonth - 1, sDay);
     let tempClasses = 0;
-    let currentDate = new Date(2026, 6, 13); // Today is Monday, July 13, 2026
     let safetyCounter = 0;
     
     while (tempClasses < recoveryNeeded && safetyCounter < 365) {
-      currentDate.setDate(currentDate.getDate() + 1);
       const dayOfWeek = currentDate.getDay(); 
       const mappedDay = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
       
-      tempClasses += regularClasses[mappedDay];
+      let dayClasses = regularClasses[mappedDay];
       if (includeTnp) {
-        tempClasses += tnpClasses[mappedDay];
+        dayClasses += tnpClasses[mappedDay];
       }
+      
+      tempClasses += dayClasses;
+      if (tempClasses >= recoveryNeeded) {
+        break;
+      }
+      currentDate.setDate(currentDate.getDate() + 1);
       safetyCounter++;
     }
     
@@ -116,10 +135,13 @@ export const PredictorPage: React.FC = () => {
   // Calculate projected percentage on any selected date (no holidays)
   const getProjectedOnDate = (dateStr: string) => {
     if (!dateStr || total === 0) return null;
-    const targetDateObj = new Date(dateStr);
-    const startDateObj = new Date(2026, 6, 13); // July 13, 2026
+    const [tYear, tMonth, tDay] = dateStr.split('-').map(Number);
+    const targetDateObj = new Date(tYear, tMonth - 1, tDay);
+
+    const [sYear, sMonth, sDay] = startDate.split('-').map(Number);
+    const startDateObj = new Date(sYear, sMonth - 1, sDay);
     
-    if (targetDateObj <= startDateObj) {
+    if (targetDateObj < startDateObj) {
       return { percentage: currentPercentage, presents, total, classesHeld: 0 };
     }
     
@@ -129,15 +151,16 @@ export const PredictorPage: React.FC = () => {
     let tempDate = new Date(startDateObj);
     let safety = 0;
     
-    while (tempDate < targetDateObj && safety < 365) {
-      tempDate.setDate(tempDate.getDate() + 1);
+    while (tempDate <= targetDateObj && safety < 365) {
       const dayOfWeek = tempDate.getDay();
       const mappedDay = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
       
-      additionalClasses += regularClasses[mappedDay];
+      let dayClasses = regularClasses[mappedDay];
       if (includeTnp) {
-        additionalClasses += tnpClasses[mappedDay];
+        dayClasses += tnpClasses[mappedDay];
       }
+      additionalClasses += dayClasses;
+      tempDate.setDate(tempDate.getDate() + 1);
       safety++;
     }
     
@@ -279,14 +302,40 @@ export const PredictorPage: React.FC = () => {
                 />
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className="text-[10px] font-semibold text-slate-400">Weekly B.Tech Classes</label>
+                <label className="text-[10px] font-semibold text-slate-400">Weekly Total Classes</label>
                 <div className="glass-input text-sm w-full bg-slate-950/20 text-slate-450 select-none flex items-center justify-between">
-                  <span>{weeklyClasses} Classes</span>
+                  <span>
+                    {effectiveWeeklyClasses} Classes/Wk
+                    {includeTnp && (
+                      <span className="text-[10px] text-indigo-400 font-normal ml-1">
+                        ({weeklyClasses}+{tnpClassesPerWeek})
+                      </span>
+                    )}
+                  </span>
                   <span className="text-[9px] font-bold bg-indigo-500/10 px-2 py-0.5 rounded text-indigo-400 uppercase">
                     Calculated
                   </span>
                 </div>
               </div>
+            </div>
+
+            {/* START DATE SELECTION */}
+            <div className="flex flex-col gap-1.5 pt-1">
+              <div className="flex justify-between items-center">
+                <label className="text-[10px] font-semibold text-slate-400">Calculation Start Date (Today)</label>
+                <button
+                  onClick={() => setStartDate(getTodayString())}
+                  className="text-[8px] font-extrabold px-1.5 py-0.5 rounded border border-slate-800 bg-slate-950/40 text-indigo-400 hover:text-indigo-300"
+                >
+                  Set to Today
+                </button>
+              </div>
+              <input 
+                type="date" 
+                value={startDate}
+                onChange={(e) => setStartDate(e.target.value)}
+                className="glass-input text-xs w-full bg-slate-950/50 text-slate-200" 
+              />
             </div>
           </div>
 
@@ -531,8 +580,7 @@ export const PredictorPage: React.FC = () => {
                 <label className="text-[10px] font-semibold text-slate-400 w-28 shrink-0">Select Date:</label>
                 <input 
                   type="date" 
-                  min="2026-07-14"
-                  max="2026-11-04"
+                  min={startDate}
                   value={selectedDate}
                   onChange={(e) => setSelectedDate(e.target.value)}
                   className="glass-input text-xs w-full bg-slate-950/50 py-2"
